@@ -46,6 +46,10 @@ button{background:#627969;color:white;border:0;padding:13px 18px;margin:12px 5px
 .journal-photos img{display:block;width:100%;height:auto;border-radius:4px}
 .journal-photos figcaption{font-size:13px;color:#666e66;line-height:1.5;margin-top:9px}
 @media(max-width:600px){.journal-photos{grid-template-columns:1fr;gap:20px}}
+.journal-photos.story-sequence{grid-template-columns:minmax(0,1fr);gap:28px}
+.story-sequence figure{width:100%;max-width:680px}
+.story-sequence .portrait-story{max-width:460px}
+.story-sequence .portrait-story figcaption{margin:0 0 14px;font-size:inherit;color:inherit;line-height:1.7}
 #gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 #gallery img{width:100%;height:250px;object-fit:cover}
 footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
@@ -106,15 +110,15 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <time datetime="2026-12-29">29 décembre 2026</time>
 <h3>En route vers Perpignan</h3>
 <p>Aujourd’hui, le vélo et moi sommes en route vers Perpignan en train. Le voyage à vélo n’a pas encore vraiment commencé : je rejoins le point de départ avant de poursuivre l’aventure vers Malaga.</p>
-<p>Correspondance dans la grisaille lyonnaise. Sur le quai de Lyon-Part-Dieu, mon vélo prêt à être embarqué à bord du train à destination d’Avignon. Me voici à bord, toujours cap au sud, avant de rejoindre Perpignan.</p>
-<div class="journal-photos">
+<p>Correspondance dans la grisaille lyonnaise. Sur le quai de Lyon-Part-Dieu, mon vélo prêt à être embarqué à bord du train à destination d’Avignon.</p>
+<div class="journal-photos story-sequence">
 <figure>
 <img src="images/2026-12-29-lyon-part-dieu.webp" alt="Mon vélo chargé sur le quai de Lyon-Part-Dieu devant le train pour Avignon" width="2048" height="1783" loading="lazy">
 <figcaption>Dans la grisaille de Lyon-Part-Dieu, direction Avignon.</figcaption>
 </figure>
-<figure>
+<figure class="portrait-story">
+<figcaption>Me voici à bord, toujours cap au sud, avant de rejoindre Perpignan.</figcaption>
 <img src="images/2026-12-29-train-avignon.webp" alt="Autoportrait à bord du train pour Avignon" width="1538" height="2048" loading="lazy">
-<figcaption>À bord du train, cap au sud.</figcaption>
 </figure>
 </div>
 </article>
