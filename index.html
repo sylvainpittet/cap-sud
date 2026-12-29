@@ -13,9 +13,20 @@ body{margin:0;background:#f7f7f3;color:#292d29;font-family:Arial,sans-serif}
 header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;letter-spacing:6px}
 nav a{margin-left:20px;color:#333;text-decoration:none;font-size:12px}
-.hero{height:65vh;min-height:430px;background:linear-gradient(0deg,#0008,#0001),url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1800') center/cover;display:flex;align-items:end;padding:8%;color:white}
+.hero{height:65vh;min-height:430px;background:linear-gradient(0deg,#0008,#0001),url('images/route-vers-le-sud.webp') center/cover;display:flex;align-items:end;padding:8%;color:white}
 .hero h1{font-size:clamp(55px,12vw,110px);font-weight:400;letter-spacing:8px;margin:0}
 .hero p{letter-spacing:3px;font-size:14px}
+.hero .photo-note{font-size:11px;letter-spacing:1px;margin-bottom:0;opacity:.92}
+.intro-photos{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start;margin:32px 0}
+.intro-photos figure{margin:0;min-width:0}
+.intro-photos img{width:100%;height:auto;display:block;border-radius:4px}
+.intro-photos figcaption{font-size:13px;color:#666e66;line-height:1.5;margin:10px 0}
+.intro-photos h3{font-size:20px;font-weight:400;margin:14px 0 8px}
+.intro-photos p{line-height:1.65;margin:0}
+#journal h2{grid-column:1/-1;margin:0 0 5px}
+#journal time{display:block;font-size:13px;color:#666e66;margin-bottom:10px}
+#journal .entry h3{margin:0 0 10px;font-size:20px;font-weight:400}
+@media(max-width:600px){.intro-photos{grid-template-columns:1fr;gap:28px}.hero h1{letter-spacing:4px}.hero p{letter-spacing:2px}header{padding:20px 5%}.logo{letter-spacing:4px;font-size:21px}}
 section{max-width:1050px;margin:85px auto;padding:0 25px}
 h2{font-size:30px;font-weight:400}
 .intro{font-size:19px;line-height:1.8;max-width:650px}
@@ -46,13 +57,28 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <h1>CAP SUD</h1>
 <p>PERPIGNAN — MALAGA</p>
 <p>30 DÉCEMBRE 2026 — 7 JANVIER 2027</p>
+<p class="photo-note">Sur les chemins du sud · photo d’archive</p>
 </div>
 </div>
 
 <section id="voyage">
-<h2>La route vers le sud.</h2>
-<p class="intro">Une aventure à vélo entre Perpignan et Malaga. Des kilomètres, des paysages, des rencontres. Un voyage qui se construit au fil de la route.</p>
-<p class="muted">Bienvenue dans mon carnet de voyage. Retrouvez ici les étapes, les photographies et les traces GPS de cette traversée.</p>
+<h2>Toujours plus au sud…</h2>
+<p class="intro">En mai dernier, mon vélo m’a conduit d’Yverdon à Barcelone, à travers les paysages du sud de la France. Cette fois, j’ai envie de poursuivre le chemin, toujours plus au sud.</p>
+<div class="intro-photos">
+<figure>
+<img src="images/saleve-enneige.webp" alt="Mon vélo devant le panneau du sommet du Salève, dans un paysage enneigé" width="2048" height="1536">
+<figcaption>Le Salève sous la neige · Photo d’archive</figcaption>
+<h3>Pour rouler à vélo en hiver, cap au sud !</h3>
+<p>Quand l’hiver s’installe et que les cols se couvrent de neige, prendre la direction du sud permet de continuer à pédaler sous des latitudes plus clémentes.</p>
+</figure>
+<figure>
+<img src="images/velo-mediterranee.webp" alt="Mon vélo équipé de sacoches au bord de la Méditerranée, dans la lumière du soir" width="1512" height="2048">
+<figcaption>Au bord de la Méditerranée · Souvenir de l’an passé</figcaption>
+<h3>La route continue.</h3>
+<p>De Perpignan à Malaga, de nouveaux paysages et de nouvelles routes m’attendent.</p>
+</figure>
+</div>
+<p class="muted">Bienvenue dans mon carnet de voyage. J’y partagerai les étapes, les photographies et les traces GPS de cette traversée, au fil de la route.</p>
 <div class="stats">
 <div class="stat"><strong id="distance">0 km</strong><span>DISTANCE PARCOURUE</span></div>
 <div class="stat"><strong id="elevation">0 m</strong><span>DÉNIVELÉ POSITIF</span></div>
@@ -71,15 +97,15 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <section id="journal">
 <h2>Journal de voyage</h2>
 <article class="entry">
-<h3>Avant le départ</h3>
-<p>CAP SUD se prépare. Direction Malaga, à travers les routes du sud de la France et de l'Espagne.</p>
-<p class="muted">30 décembre 2026</p>
+<time datetime="2026-12-29">29 décembre 2026</time>
+<h3>En route vers Perpignan</h3>
+<p>Aujourd’hui, le vélo et moi sommes en route vers Perpignan en train. Le voyage à vélo n’a pas encore vraiment commencé : je rejoins le point de départ avant de poursuivre l’aventure vers Malaga.</p>
 </article>
 </section>
 
 <section>
 <h2>Photographies</h2>
-<p class="muted">Les images du voyage seront ajoutées au fil des jours.</p>
+<p class="muted">Les images de ce nouveau voyage seront ajoutées au fil des étapes.</p>
 <div id="gallery"></div>
 </section>
 
