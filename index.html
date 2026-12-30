@@ -35,6 +35,11 @@ h2{font-size:30px;font-weight:400}
 .stat{border-top:1px solid #ddd;padding-top:20px}
 .stat strong{font-size:30px;font-weight:400;display:block}
 .stat span{font-size:11px;color:#777}
+.stage-stats{margin-top:20px;margin-bottom:16px;gap:16px}
+.stage-stats .stat{padding-top:12px}
+.stage-stats .stat strong{font-size:22px}
+.garmin-link{color:#52685a;text-underline-offset:3px;font-weight:600}
+.stage-source{font-size:13px;color:#666e66;margin:0 0 18px}
 #map{height:420px;margin-top:25px;border-radius:4px}
 button{background:#627969;color:white;border:0;padding:13px 18px;margin:12px 5px 0 0}
 #journal{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -91,9 +96,9 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 </div>
 <p class="muted">Bienvenue dans mon carnet de voyage. J’y partagerai les étapes, les photographies et les traces GPS de cette traversée, au fil de la route.</p>
 <div class="stats">
-<div class="stat"><strong id="distance">—</strong><span>DISTANCE PARCOURUE</span></div>
-<div class="stat"><strong id="elevation">—</strong><span>DÉNIVELÉ POSITIF</span></div>
-<div class="stat"><strong id="duration">—</strong><span>TEMPS À VÉLO</span></div>
+<div class="stat"><strong id="distance">192,4 km</strong><span>DISTANCE PARCOURUE</span></div>
+<div class="stat"><strong id="elevation">1 446 m</strong><span>DÉNIVELÉ POSITIF</span></div>
+<div class="stat"><strong id="duration">8 h 11 min</strong><span>TEMPS À VÉLO</span></div>
 <div class="stat"><strong id="stages">1</strong><span>ÉTAPES PUBLIÉES</span></div>
 </div>
 </section>
@@ -102,7 +107,7 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <h2>Le parcours</h2>
 <p class="muted">La carte se complète au fil des étapes réellement parcourues.</p>
 <div id="map"></div>
-<p class="muted" id="message">Première étape terminée : Perpignan – Barcelone. Trace GPS et données de l’étape à venir.</p>
+<p class="muted" id="message">Première étape terminée : Perpignan – Barcelone. <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25559220014?share_unique_id=14" target="_blank" rel="noopener">Voir la trace GPS sur Garmin Connect</a>. La trace sera intégrée à cette carte dès réception du fichier GPX.</p>
 </section>
 
 <section id="journal">
@@ -130,6 +135,13 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <article class="entry entry-with-photos" id="etape-1">
 <time datetime="2026-12-30">30 décembre 2026</time>
 <h3>Perpignan – Barcelone : malgré les imprévus</h3>
+<div class="stats stage-stats" aria-label="Statistiques de la première étape selon Garmin Connect">
+<div class="stat"><strong>192,4 km</strong><span>DISTANCE</span></div>
+<div class="stat"><strong>1 446 m</strong><span>DÉNIVELÉ POSITIF</span></div>
+<div class="stat"><strong>8 h 11 min</strong><span>TEMPS ENREGISTRÉ</span></div>
+<div class="stat"><strong>23,5 km/h</strong><span>VITESSE MOYENNE</span></div>
+</div>
+<p class="stage-source">Temps en mouvement : 8 h 07 min 33 s · <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25559220014?share_unique_id=14" target="_blank" rel="noopener">Activité et trace GPS sur Garmin Connect</a></p>
 <div class="journal-photos story-sequence">
 <figure class="portrait-story">
 <figcaption>Après seulement 14 kilomètres, la fixation du dérailleur de mon Mondia a cédé. Le voyage aurait pu s’arrêter là…</figcaption>
@@ -140,10 +152,11 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <img src="images/2026-12-30-nouveau-bianchi.webp" alt="Le nouveau Bianchi Arcadex au magasin de vélos" width="2048" height="1324" loading="lazy">
 </figure>
 <figure class="portrait-story">
-<figcaption>De nouveau sur la route, direction Barcelone.</figcaption>
+<figcaption>Franchissement des Pyrénées avec mon nouveau vélo.</figcaption>
 <img src="images/2026-12-30-bianchi-sur-la-route.webp" alt="Mon nouveau vélo équipé de sacoches, en bordure de route face aux collines" width="1688" height="2048" loading="lazy">
 </figure>
-<figure>
+<figure class="story-text">
+<figcaption>Sur les routes espagnoles, de l’autre côté des Pyrénées.</figcaption>
 <img src="images/2026-12-30-route-vignobles.webp" alt="Une route ensoleillée longeant des vignobles avec les montagnes à l’horizon" width="2048" height="1964" loading="lazy">
 </figure>
 <figure class="portrait-story">
