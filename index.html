@@ -41,6 +41,13 @@ h2{font-size:30px;font-weight:400}
 .garmin-link{color:#52685a;text-underline-offset:3px;font-weight:600}
 .stage-source{font-size:13px;color:#666e66;margin:0 0 18px}
 #map{height:420px;margin-top:25px;border-radius:4px}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map-actions button{margin:0;border-radius:3px;cursor:pointer;font:inherit;font-size:13px}
+.map-actions button.secondary{color:#52685a;background:transparent;border:1px solid #627969}
+.map-actions button:disabled{opacity:.5;cursor:default}
+.map-key{display:inline-block;width:23px;height:4px;vertical-align:middle;margin-right:8px;border-radius:4px;background:#245e55}
+#message{margin-bottom:0}
+
 button{background:#627969;color:white;border:0;padding:13px 18px;margin:12px 5px 0 0}
 #journal{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .entry{background:white;padding:25px;line-height:1.7}
@@ -107,7 +114,11 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <h2>Le parcours</h2>
 <p class="muted">La carte se complète au fil des étapes réellement parcourues.</p>
 <div id="map"></div>
-<p class="muted" id="message">Première étape terminée : Perpignan – Barcelone. <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25559220014?share_unique_id=14" target="_blank" rel="noopener">Voir la trace GPS sur Garmin Connect</a>. La trace sera intégrée à cette carte dès réception du fichier GPX.</p>
+<div class="map-actions" aria-label="Affichage de la carte">
+<button id="zoom-routes" type="button" disabled>Étapes parcourues</button>
+<button id="zoom-overview" class="secondary" type="button">Vue d’ensemble jusqu’à Málaga</button>
+</div>
+<p class="muted" id="message"><span class="map-key" aria-hidden="true"></span><span id="map-status" aria-live="polite">Chargement de la trace GPS de l’étape 1…</span> <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25559220014?share_unique_id=14" target="_blank" rel="noopener">Voir sur Garmin Connect</a>.</p>
 </section>
 
 <section id="journal">
@@ -180,10 +191,47 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <script>
 const map=L.map('map').setView([40.5,-1.2],6);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-L.marker([42.6887,2.8948]).addTo(map).bindPopup('Départ : Perpignan');
-L.marker([36.7213,-4.4214]).addTo(map).bindPopup('Destination : Málaga');
-L.marker([41.3851,2.1734]).addTo(map).bindPopup('Étape 1 : Barcelone (30 décembre)');
+const departure=L.latLng(42.696570,2.880079);
+const destination=L.latLng(36.7213,-4.4214);
+const stage1Arrival=L.latLng(41.399889,2.177498);
+L.marker(departure).addTo(map).bindPopup('Départ : Perpignan');
+L.marker(destination).addTo(map).bindPopup('Destination : Málaga');
+L.marker(stage1Arrival).addTo(map).bindPopup('Étape 1 : Barcelone (30 décembre)');
 const routes=L.featureGroup().addTo(map);
+const gpsStages=[
+  {url:'data/2026-12-30-perpignan-barcelone.geojson',title:'Étape 1 : Perpignan – Barcelone',date:'30 décembre 2026',stats:'192,4 km · 1 446 m D+',anchor:'#etape-1'}
+];
+const routeButton=document.getElementById('zoom-routes');
+const overviewButton=document.getElementById('zoom-overview');
+const mapStatus=document.getElementById('map-status');
+function showRoutes(){
+  if(routes.getBounds().isValid())map.fitBounds(routes.getBounds(),{padding:[22,22],maxZoom:12});
+}
+function showOverview(){
+  const bounds=L.latLngBounds([departure,destination,stage1Arrival]);
+  if(routes.getBounds().isValid())bounds.extend(routes.getBounds());
+  map.fitBounds(bounds,{padding:[24,24]});
+}
+routeButton.addEventListener('click',showRoutes);
+overviewButton.addEventListener('click',showOverview);
+let overviewSelected=false;
+overviewButton.addEventListener('click',()=>{overviewSelected=true});
+routeButton.addEventListener('click',()=>{overviewSelected=false});
+async function loadStage(stage){
+  const response=await fetch(stage.url);
+  if(!response.ok)throw Error('Trace GPS indisponible');
+  const track=await response.json();
+  const outline=L.geoJSON(track,{interactive:false,style:{color:'#ffffff',weight:7,opacity:.85}});
+  outline.addTo(routes);
+  const layer=L.geoJSON(track,{style:{color:'#245e55',weight:4.5,opacity:1}});
+  layer.bindPopup('<strong>'+stage.title+'</strong><br>'+stage.date+' · '+stage.stats+'<br><a href="'+stage.anchor+'">Lire le récit</a>');
+  layer.addTo(routes);
+}
+Promise.allSettled(gpsStages.map(loadStage)).then(results=>{
+  const loaded=results.filter(result=>result.status==='fulfilled').length;
+  if(loaded){routeButton.disabled=false;if(!overviewSelected)showRoutes();}
+  mapStatus.textContent=loaded===gpsStages.length?'Étape 1 : Perpignan – Barcelone · 192,4 km (trace GPS).':'La trace GPS n’a pas pu être chargée sur cette carte.';
+});
 </script>
 </body>
 </html>
