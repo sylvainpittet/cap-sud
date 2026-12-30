@@ -50,7 +50,7 @@ button{background:#627969;color:white;border:0;padding:13px 18px;margin:12px 5px
 .story-sequence figure{width:100%;max-width:680px}
 .story-sequence .portrait-story{max-width:460px}
 .story-sequence .arrival-story{max-width:500px}
-.story-sequence .portrait-story figcaption,.story-sequence .arrival-story figcaption{margin:0 0 14px;font-size:inherit;color:inherit;line-height:1.7}
+.story-sequence .portrait-story figcaption,.story-sequence .arrival-story figcaption,.story-sequence .story-text figcaption{margin:0 0 14px;font-size:inherit;color:inherit;line-height:1.7}
 #gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 #gallery img{width:100%;height:250px;object-fit:cover}
 footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
@@ -91,10 +91,10 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 </div>
 <p class="muted">Bienvenue dans mon carnet de voyage. J’y partagerai les étapes, les photographies et les traces GPS de cette traversée, au fil de la route.</p>
 <div class="stats">
-<div class="stat"><strong id="distance">0 km</strong><span>DISTANCE PARCOURUE</span></div>
-<div class="stat"><strong id="elevation">0 m</strong><span>DÉNIVELÉ POSITIF</span></div>
+<div class="stat"><strong id="distance">—</strong><span>DISTANCE PARCOURUE</span></div>
+<div class="stat"><strong id="elevation">—</strong><span>DÉNIVELÉ POSITIF</span></div>
 <div class="stat"><strong id="duration">—</strong><span>TEMPS À VÉLO</span></div>
-<div class="stat"><strong id="stages">0</strong><span>ÉTAPES PUBLIÉES</span></div>
+<div class="stat"><strong id="stages">1</strong><span>ÉTAPES PUBLIÉES</span></div>
 </div>
 </section>
 
@@ -102,7 +102,7 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <h2>Le parcours</h2>
 <p class="muted">La carte se complète au fil des étapes réellement parcourues.</p>
 <div id="map"></div>
-<p class="muted" id="message">En attente de la première étape.</p>
+<p class="muted" id="message">Première étape terminée : Perpignan – Barcelone. Trace GPS et données de l’étape à venir.</p>
 </section>
 
 <section id="journal">
@@ -127,11 +127,37 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 </figure>
 </div>
 </article>
+<article class="entry entry-with-photos" id="etape-1">
+<time datetime="2026-12-30">30 décembre 2026</time>
+<h3>Perpignan – Barcelone : malgré les imprévus</h3>
+<div class="journal-photos story-sequence">
+<figure class="portrait-story">
+<figcaption>Après seulement 14 kilomètres, la fixation du dérailleur de mon Mondia a cédé. Le voyage aurait pu s’arrêter là…</figcaption>
+<img src="images/2026-12-30-mondia-derailleur.webp" alt="Le dérailleur du Mondia détaché du cadre et la chaîne au sol" width="1440" height="2048" loading="lazy">
+</figure>
+<figure class="story-text">
+<figcaption>J’ai dû parcourir encore 8 kilomètres sans transmission, en mode trottinette, pour rejoindre un magasin de vélos. Un changement de vélo imprévu m’a finalement permis de reprendre la route.</figcaption>
+<img src="images/2026-12-30-nouveau-bianchi.webp" alt="Le nouveau Bianchi Arcadex au magasin de vélos" width="2048" height="1324" loading="lazy">
+</figure>
+<figure class="portrait-story">
+<figcaption>De nouveau sur la route, direction Barcelone.</figcaption>
+<img src="images/2026-12-30-bianchi-sur-la-route.webp" alt="Mon nouveau vélo équipé de sacoches, en bordure de route face aux collines" width="1688" height="2048" loading="lazy">
+</figure>
+<figure>
+<img src="images/2026-12-30-route-vignobles.webp" alt="Une route ensoleillée longeant des vignobles avec les montagnes à l’horizon" width="2048" height="1964" loading="lazy">
+</figure>
+<figure class="portrait-story">
+<figcaption>Malgré ce contretemps, j’ai finalement rejoint Barcelone comme prévu. Mon itinéraire m’a même amené pile devant la Sagrada Família !</figcaption>
+<img src="images/2026-12-30-sagrada-familia.webp" alt="La Sagrada Família illuminée à Barcelone à la nuit tombée" width="1536" height="2048" loading="lazy">
+</figure>
+</div>
+<p>L’aventure continue avec mon nouveau vélo !</p>
+</article>
 </section>
 
 <section>
 <h2>Photographies</h2>
-<p class="muted">Les photographies des étapes à vélo seront ajoutées au fil du parcours.</p>
+<p class="muted">Les photographies des étapes à vélo sont à retrouver dans le <a href="#journal">journal de voyage</a>.</p>
 <div id="gallery"></div>
 </section>
 
@@ -142,7 +168,8 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 const map=L.map('map').setView([40.5,-1.2],6);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
 L.marker([42.6887,2.8948]).addTo(map).bindPopup('Départ : Perpignan');
-L.marker([36.7213,-4.4214]).addTo(map).bindPopup('Arrivée : Málaga');
+L.marker([36.7213,-4.4214]).addTo(map).bindPopup('Destination : Málaga');
+L.marker([41.3851,2.1734]).addTo(map).bindPopup('Étape 1 : Barcelone (30 décembre)');
 const routes=L.featureGroup().addTo(map);
 </script>
 </body>
