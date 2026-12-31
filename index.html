@@ -46,6 +46,8 @@ h2{font-size:30px;font-weight:400}
 .map-actions button.secondary{color:#52685a;background:transparent;border:1px solid #627969}
 .map-actions button:disabled{opacity:.5;cursor:default}
 .map-key{display:inline-block;width:23px;height:4px;vertical-align:middle;margin-right:8px;border-radius:4px;background:#245e55}
+.map-key.stage-two{background:#385f92}
+#map-stage-2{margin-top:4px}
 #message{margin-bottom:0}
 
 button{background:#627969;color:white;border:0;padding:13px 18px;margin:12px 5px 0 0}
@@ -119,7 +121,7 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 <button id="zoom-overview" class="secondary" type="button">Vue d’ensemble jusqu’à Málaga</button>
 </div>
 <p class="muted" id="message"><span class="map-key" aria-hidden="true"></span><span id="map-status" aria-live="polite">Chargement de la trace GPS de l’étape 1…</span> <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25559220014?share_unique_id=14" target="_blank" rel="noopener">Voir sur Garmin Connect</a>.</p>
-<p class="muted" id="map-stage-2">Étape 2 : Barcelone – L’Ampolla · 167,4 km. <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25570905347?share_unique_id=16" target="_blank" rel="noopener">Voir la trace GPS sur Garmin Connect</a> (fichier GPX à venir).</p>
+<p class="muted" id="map-stage-2"><span class="map-key stage-two" aria-hidden="true"></span><span id="map-status-2" aria-live="polite">Chargement de la trace GPS de l’étape 2…</span> <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25570905347?share_unique_id=16" target="_blank" rel="noopener">Voir sur Garmin Connect</a>.</p>
 </section>
 
 <section id="journal">
@@ -225,21 +227,24 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'�
 const departure=L.latLng(42.696570,2.880079);
 const destination=L.latLng(36.7213,-4.4214);
 const stage1Arrival=L.latLng(41.399889,2.177498);
+const stage2Arrival=L.latLng(40.808047,0.704663);
 L.marker(departure).addTo(map).bindPopup('Départ : Perpignan');
 L.marker(destination).addTo(map).bindPopup('Destination : Málaga');
 L.marker(stage1Arrival).addTo(map).bindPopup('Étape 1 : Barcelone (30 décembre)');
+L.marker(stage2Arrival).addTo(map).bindPopup('Étape 2 : L’Ampolla (31 décembre)');
 const routes=L.featureGroup().addTo(map);
 const gpsStages=[
-  {url:'data/2026-12-30-perpignan-barcelone.geojson',title:'Étape 1 : Perpignan – Barcelone',date:'30 décembre 2026',stats:'192,4 km · 1 446 m D+',anchor:'#etape-1'}
+  {url:'data/2026-12-30-perpignan-barcelone.geojson',title:'Étape 1 : Perpignan – Barcelone',date:'30 décembre 2026',stats:'192,4 km · 1 446 m D+',distance:'192,4 km',anchor:'#etape-1',color:'#245e55',statusId:'map-status'},
+  {url:'data/2026-12-31-barcelone-lampolla.geojson',title:'Étape 2 : Barcelone – L’Ampolla',date:'31 décembre 2026',stats:'167,4 km · 1 264 m D+',distance:'167,4 km',anchor:'#etape-2',color:'#385f92',statusId:'map-status-2'}
 ];
 const routeButton=document.getElementById('zoom-routes');
 const overviewButton=document.getElementById('zoom-overview');
-const mapStatus=document.getElementById('map-status');
+
 function showRoutes(){
   if(routes.getBounds().isValid())map.fitBounds(routes.getBounds(),{padding:[22,22],maxZoom:12});
 }
 function showOverview(){
-  const bounds=L.latLngBounds([departure,destination,stage1Arrival]);
+  const bounds=L.latLngBounds([departure,destination,stage1Arrival,stage2Arrival]);
   if(routes.getBounds().isValid())bounds.extend(routes.getBounds());
   map.fitBounds(bounds,{padding:[24,24]});
 }
@@ -254,14 +259,17 @@ async function loadStage(stage){
   const track=await response.json();
   const outline=L.geoJSON(track,{interactive:false,style:{color:'#ffffff',weight:7,opacity:.85}});
   outline.addTo(routes);
-  const layer=L.geoJSON(track,{style:{color:'#245e55',weight:4.5,opacity:1}});
+  const layer=L.geoJSON(track,{style:{color:stage.color,weight:4.5,opacity:1}});
   layer.bindPopup('<strong>'+stage.title+'</strong><br>'+stage.date+' · '+stage.stats+'<br><a href="'+stage.anchor+'">Lire le récit</a>');
   layer.addTo(routes);
 }
 Promise.allSettled(gpsStages.map(loadStage)).then(results=>{
   const loaded=results.filter(result=>result.status==='fulfilled').length;
   if(loaded){routeButton.disabled=false;if(!overviewSelected)showRoutes();}
-  mapStatus.textContent=loaded===gpsStages.length?'Étape 1 : Perpignan – Barcelone · 192,4 km (trace GPS).':'La trace GPS n’a pas pu être chargée sur cette carte.';
+  results.forEach((result,i)=>{
+    const stage=gpsStages[i];
+    document.getElementById(stage.statusId).textContent=result.status==='fulfilled'?stage.title+' · '+stage.distance+' (trace GPS).':stage.title+' : la trace GPS n’a pas pu être chargée sur cette carte.';
+  });
 });
 </script>
 </body>
