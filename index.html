@@ -47,7 +47,8 @@ h2{font-size:30px;font-weight:400}
 .map-actions button:disabled{opacity:.5;cursor:default}
 .map-key{display:inline-block;width:23px;height:4px;vertical-align:middle;margin-right:8px;border-radius:4px;background:#245e55}
 .map-key.stage-two{background:#385f92}
-#map-stage-2{margin-top:4px}
+.map-key.stage-three{background:#a34d26}
+#map-stage-2,#map-stage-3{margin-top:4px}
 #message{margin-bottom:0}
 
 button{background:#627969;color:white;border:0;padding:13px 18px;margin:12px 5px 0 0}
@@ -62,6 +63,7 @@ button{background:#627969;color:white;border:0;padding:13px 18px;margin:12px 5px
 @media(max-width:600px){.journal-photos{grid-template-columns:1fr;gap:20px}}
 .journal-photos.story-sequence{grid-template-columns:minmax(0,1fr);gap:28px}
 .story-sequence figure{width:100%;max-width:680px}
+.story-sequence figure img+img{margin-top:16px}
 .story-sequence .portrait-story{max-width:460px}
 .story-sequence .arrival-story{max-width:500px}
 .story-sequence .portrait-story figcaption,.story-sequence .arrival-story figcaption,.story-sequence .story-text figcaption{margin:0 0 14px;font-size:inherit;color:inherit;line-height:1.7}
@@ -105,10 +107,10 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 </div>
 <p class="muted">Bienvenue dans mon carnet de voyage. J’y partagerai les étapes, les photographies et les traces GPS de cette traversée, au fil de la route.</p>
 <div class="stats">
-<div class="stat"><strong id="distance">359,8 km</strong><span>DISTANCE PARCOURUE</span></div>
-<div class="stat"><strong id="elevation">2 710 m</strong><span>DÉNIVELÉ POSITIF</span></div>
-<div class="stat"><strong id="duration">16 h 04 min</strong><span>TEMPS À VÉLO</span></div>
-<div class="stat"><strong id="stages">2</strong><span>ÉTAPES PUBLIÉES</span></div>
+<div class="stat"><strong id="distance">565,9 km</strong><span>DISTANCE PARCOURUE</span></div>
+<div class="stat"><strong id="elevation">3 965 m</strong><span>DÉNIVELÉ POSITIF</span></div>
+<div class="stat"><strong id="duration">25 h 00 min</strong><span>TEMPS À VÉLO</span></div>
+<div class="stat"><strong id="stages">3</strong><span>ÉTAPES PUBLIÉES</span></div>
 </div>
 </section>
 
@@ -122,6 +124,7 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 </div>
 <p class="muted" id="message"><span class="map-key" aria-hidden="true"></span><span id="map-status" aria-live="polite">Chargement de la trace GPS de l’étape 1…</span> <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25559220014?share_unique_id=14" target="_blank" rel="noopener">Voir sur Garmin Connect</a>.</p>
 <p class="muted" id="map-stage-2"><span class="map-key stage-two" aria-hidden="true"></span><span id="map-status-2" aria-live="polite">Chargement de la trace GPS de l’étape 2…</span> <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25570905347?share_unique_id=16" target="_blank" rel="noopener">Voir sur Garmin Connect</a>.</p>
+<p class="muted" id="map-stage-3"><span class="map-key stage-three" aria-hidden="true"></span><span id="map-status-3" aria-live="polite">Chargement de la trace GPS de l’étape 3…</span> <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25580094956?share_unique_id=18" target="_blank" rel="noopener">Voir sur Garmin Connect</a>.</p>
 </section>
 
 <section id="journal">
@@ -210,6 +213,44 @@ footer{background:#e9ece6;text-align:center;padding:55px;letter-spacing:4px}
 </figure>
 </div>
 </article>
+<article class="entry entry-with-photos" id="etape-3">
+<time datetime="2027-01-01">1er janvier 2027</time>
+<h3>L’Ampolla – Valence</h3>
+<div class="stats stage-stats" aria-label="Statistiques de la troisième étape selon Garmin Connect">
+<div class="stat"><strong>206,1 km</strong><span>DISTANCE</span></div>
+<div class="stat"><strong>1 255 m</strong><span>DÉNIVELÉ POSITIF</span></div>
+<div class="stat"><strong>8 h 56 min</strong><span>TEMPS ENREGISTRÉ</span></div>
+<div class="stat"><strong>23,0 km/h</strong><span>VITESSE MOYENNE</span></div>
+</div>
+<p class="stage-source">Temps en mouvement : 8 h 53 min 26 s · <a class="garmin-link" href="https://connect.garmin.com/modern/activity/25580094956?share_unique_id=18" target="_blank" rel="noopener">Activité et trace GPS sur Garmin Connect</a></p>
+<div class="journal-photos story-sequence">
+<figure class="story-text">
+<figcaption>Le premier tour à vélo de l’année commence en bord de mer. Il fait beau et doux dès le matin.</figcaption>
+<img src="images/2027-01-01-lampolla-mer.webp" alt="Le littoral méditerranéen à L’Ampolla, sous un ciel bleu et un soleil matinal" width="2048" height="1536" loading="lazy">
+</figure>
+<figure class="story-text">
+<figcaption>Traversée du delta de l’Èbre. Les oliviers et les orangers jalonnent le paysage, comme tout au long de cette étape.</figcaption>
+<img src="images/2027-01-01-delta-ebre.webp" alt="Un chemin bordé d’oliviers, avec les montagnes à l’horizon" width="2048" height="1536" loading="lazy">
+</figure>
+<figure class="story-text">
+<figcaption>Je quitte le littoral pour rejoindre les collines de l’arrière-pays, avec toujours des oliviers à perte de vue.</figcaption>
+<img src="images/2027-01-01-panorama-collines.webp" alt="Panorama sur les collines et les cultures de l’arrière-pays" width="2048" height="1536" loading="lazy">
+<img src="images/2027-01-01-oliviers.webp" alt="Plantation d’oliviers dans les collines" width="2048" height="1536" loading="lazy">
+</figure>
+<figure class="story-text">
+<figcaption>Toujours cap au sud, sur des routes perdues au milieu des collines. Le vent de face, parfois assez fort, m’a ralenti.</figcaption>
+<img src="images/2027-01-01-route-collines.webp" alt="Une route au milieu des collines et de la végétation méditerranéenne" width="2048" height="1536" loading="lazy">
+</figure>
+<figure class="story-text">
+<figcaption>Des orangers et des mandariniers par milliers. Les fruits tombent parfois jusque sur la route. Il suffit de se servir pour faire le plein de sucre !</figcaption>
+<img src="images/2027-01-01-orangers.webp" alt="Mon vélo chargé devant des orangers portant leurs fruits au bord de la route" width="2047" height="1773" loading="lazy">
+</figure>
+<figure class="story-text">
+<figcaption>Les derniers kilomètres se font de nuit, avec le confort d’une piste cyclable éclairée à l’approche de Valence.</figcaption>
+<img src="images/2027-01-01-piste-valence-nuit.webp" alt="Piste cyclable rouge et voie piétonne jaune éclairées à la nuit tombée" width="2048" height="1536" loading="lazy">
+</figure>
+</div>
+</article>
 </section>
 
 <section>
@@ -228,14 +269,17 @@ const departure=L.latLng(42.696570,2.880079);
 const destination=L.latLng(36.7213,-4.4214);
 const stage1Arrival=L.latLng(41.399889,2.177498);
 const stage2Arrival=L.latLng(40.808047,0.704663);
+const stage3Arrival=L.latLng(39.457416,-0.375481);
 L.marker(departure).addTo(map).bindPopup('Départ : Perpignan');
 L.marker(destination).addTo(map).bindPopup('Destination : Málaga');
 L.marker(stage1Arrival).addTo(map).bindPopup('Étape 1 : Barcelone (30 décembre)');
 L.marker(stage2Arrival).addTo(map).bindPopup('Étape 2 : L’Ampolla (31 décembre)');
+L.marker(stage3Arrival).addTo(map).bindPopup('Étape 3 : Valence (1er janvier)');
 const routes=L.featureGroup().addTo(map);
 const gpsStages=[
   {url:'data/2026-12-30-perpignan-barcelone.geojson',title:'Étape 1 : Perpignan – Barcelone',date:'30 décembre 2026',stats:'192,4 km · 1 446 m D+',distance:'192,4 km',anchor:'#etape-1',color:'#245e55',statusId:'map-status'},
-  {url:'data/2026-12-31-barcelone-lampolla.geojson',title:'Étape 2 : Barcelone – L’Ampolla',date:'31 décembre 2026',stats:'167,4 km · 1 264 m D+',distance:'167,4 km',anchor:'#etape-2',color:'#385f92',statusId:'map-status-2'}
+  {url:'data/2026-12-31-barcelone-lampolla.geojson',title:'Étape 2 : Barcelone – L’Ampolla',date:'31 décembre 2026',stats:'167,4 km · 1 264 m D+',distance:'167,4 km',anchor:'#etape-2',color:'#385f92',statusId:'map-status-2'},
+  {url:'data/2027-01-01-lampolla-valence.geojson',title:'Étape 3 : L’Ampolla – Valence',date:'1er janvier 2027',stats:'206,1 km · 1 255 m D+',distance:'206,1 km',anchor:'#etape-3',color:'#a34d26',statusId:'map-status-3'}
 ];
 const routeButton=document.getElementById('zoom-routes');
 const overviewButton=document.getElementById('zoom-overview');
@@ -244,7 +288,7 @@ function showRoutes(){
   if(routes.getBounds().isValid())map.fitBounds(routes.getBounds(),{padding:[22,22],maxZoom:12});
 }
 function showOverview(){
-  const bounds=L.latLngBounds([departure,destination,stage1Arrival,stage2Arrival]);
+  const bounds=L.latLngBounds([departure,destination,stage1Arrival,stage2Arrival,stage3Arrival]);
   if(routes.getBounds().isValid())bounds.extend(routes.getBounds());
   map.fitBounds(bounds,{padding:[24,24]});
 }
